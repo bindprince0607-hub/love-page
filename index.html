@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  height:100vh;
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  color:white;
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+#loveBtn{
+  background:#ffffff;
+  color:#ff4d6d;
+}
+
+#reallyBtn{
+  position:absolute;
+  background:#ffe3ed;
+  color:#ff4d6d;
+  display:none;
+}
+
+#envelope{
+  display:none;
+  font-size:80px;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+#letter{
+  display:none;
+  background:white;
+  color:#333;
+  padding:25px;
+  border-radius:15px;
+  max-width:320px;
+
+  max-height:70vh;        /* 👈 key part */
+  overflow-y:auto;        /* 👈 enables scrolling */
+  -webkit-overflow-scrolling: touch; /* smooth on iPhone */
+
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 id="title">Do you love me? ❤️</h1>
+
+  <button id="loveBtn">Yes 💖</button>
+  <button id="reallyBtn">Really?</button>
+
+  <div id="envelope">📩</div>
+
+  <div id="letter">
+    <h3>Sirf Tumhare Naam 💌</h3>
+    <p>
+      Jaan💖<br><br>
+      I love you soo much ❤️ 
+You are not just my girlfriend, you are my soul friend . You are the person I will choose any lifetime 💓over and over again ,no matter where life takes us 💕nothing will ever change how much you mean to me You bring light to my darkest days , you bring spark in my dull life 💫 you confront my overthinking mind and laughter that makes feel every light . We have worn eachother's tears shared late-night talks that heals memories that will never ever fade🥹.
+ —<br>
+      <b>Thank you so much for coming in my life my love 💕. Over relationship has evolved to a different level , we don't have filter between us , we are family 💕. I feel safe with you 😭. I can tell you anything without hesitation ❣️you always support me and encourage me . I love the way you talk 💗, I love the way you smile 😘 the way you make every moment feel special without even trying 🥹 You are everything I always wanted , I got a girlfriend, wife , bestfriend, soulmate 🧿 . I hope no one can break our sacred bond that we share together.💞
+
+Time is flying, isn't it😊 it's been 6th month so early but I'm these days we shared so many things together, we learnt to grow , forgive, smile , laugh without any worry 😇 . We are ourselves when we are together 🫶🏻 . The day you entered my life and made every single cell of my body feels connected to you 💕 the bestest decision of my life was loving you and choosing you ,💫. I promise you I give my everything to make you fill loved in every little possible way . I don't want to make you feel less for a second 😭 you are my every , your baby will be loyal to you for the life time 💓no one can even take your place inside my heart ❤️
+
+And you are the most beautiful and  gorgeous person not just by face but by heart too 💗 even after my all mistakes you accepted me everytime jaan 😭 thank you so much 🙏🏻 
+Even these words are not enough to describe you and my feels for you💗🫶🏻
+I love you soo much much Mrs Ankita Ayush Sharma ❤️</b>
+    </p>
+  </div>
+</div>
+
+<script>
+const loveBtn = document.getElementById("loveBtn");
+const reallyBtn = document.getElementById("reallyBtn");
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const title = document.getElementById("title");
+
+let dodgeCount = 0;
+const MAX_DODGES = 10;
+
+loveBtn.addEventListener("click", () => {
+  title.innerText = "I knew it 😘";
+  loveBtn.style.display = "none";
+  reallyBtn.style.display = "inline-block";
+});
+
+function dodgeButton() {
+  dodgeCount++;
+
+  if (dodgeCount >= MAX_DODGES) {
+    reallyBtn.style.display = "none";
+    envelope.style.display = "block";
+    title.innerText = "Okay okay… you win 💌";
+    return;
+  }
+
+  const x = Math.random() * (window.innerWidth - 140);
+  const y = Math.random() * (window.innerHeight - 70);
+  reallyBtn.style.left = x + "px";
+  reallyBtn.style.top = y + "px";
+}
+
+// Desktop hover
+reallyBtn.addEventListener("mouseenter", dodgeButton);
+
+// Mobile tap
+reallyBtn.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  dodgeButton();
+});
+
+envelope.addEventListener("click", () => {
+  envelope.style.display = "none";
+  letter.style.display = "block";
+});
+</script>
+
+</body>
+</html>
